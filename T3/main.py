@@ -39,7 +39,7 @@ def c_print (text, font = main_font, x = screen_x_mid, y = screen_y_mid, color =
 while running:
     
     screen.fill((255, 255, 255))
-    modules.update_map(screen, modules.tile_map_restaurant, 64)
+    modules.update_map(screen, modules.tile_map_1, 64)
     
     if (text_oom != None):
         c_print_oom(text_oom, (237, 198, 173))
