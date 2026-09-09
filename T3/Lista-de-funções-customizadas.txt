@@ -1,0 +1,11 @@
+!!! TODOS OS COMANDOS AQUI ASSUMEM UTILIZAÇÃO NO MAIN !!!
+
+c_print("text") → simple print.
+
+c_print_oom ("text") → simple print over the mc's head. Follows mc
+
+modules.check_collision(y, x, width, height, other_hitbox=None) → checks map colision and, if necessary, thing to hitbox collision
+
+modules.is_in(thing, what-its-in) → checks if a hitbox is colliding with another
+
+mc.is_beside_of(thing) → self explanatory, but "thing" must have a hitbox(Rect)
