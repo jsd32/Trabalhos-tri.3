@@ -9,6 +9,11 @@ def c_print_OOM (screen, text, font, x_mid, y_mid, char, color): #Simple prints 
     x = char.hitbox.x + char.sprite.get_width() / 2 - font.size (text)[0] / 2
     y = char.hitbox.y - 25
     screen.blit(font.render(text, True, color, (143, 98, 69)),(x, y))
+
+def c_print_INTER (screen, text, font, x_mid, y_mid, char, color): #Simple prints FOR INTERACTIONS
+    x = char.hitbox.x + char.sprite.get_width() / 2 - font.size (text)[0] / 2
+    y = screen.get_height() - 5 - font.size (text)[1]
+    screen.blit(font.render(text, True, color, (143, 98, 69)),(x, y))
     
 
 
