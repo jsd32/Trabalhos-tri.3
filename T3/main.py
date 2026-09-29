@@ -22,7 +22,7 @@ cat_sprite = sprites.cat_sprite
 
 
 # --- • CHARACTER CREATION • ---
-omori = MC("Omori", om_sprite, 6, 7) # Sim, eu tô usando um omori por enquanto DE NOVO kssksksksk
+omori = MC("Omori", om_sprite, 6, 7)
 cat = Character("cat", cat_sprite, 4, 5)
 
 char = omori
@@ -56,8 +56,11 @@ while running:
         if modules.handle_event(event, omori, cat) == "quit":
             running = False
         elif modules.handle_event(event, omori, cat) == "interacted":
-            text_oom = "I've interacted :3"
-            c_print_oom(text_oom, (237, 198, 173))
+            if (text_oom == None):
+                text_oom = "I've interacted :3"
+                modules.c_print_INTER(text_oom, (237, 198, 173))
+            else:
+                text_oom = None
         
 
 # FINISHING PIECES ==========================================
