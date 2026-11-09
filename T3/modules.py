@@ -1,5 +1,7 @@
 import pygame
 
+import sprites
+
 # CUSTOM PRINTS ================================================================
 
 def c_print (screen, text, font, x, y, color): #Making prints simpler
@@ -26,7 +28,7 @@ class Character: # self explanatory
         self.x = x * 64 - sprite.get_width() / 2
         self.y = y * 64 - sprite.get_height() / 2
         self.hitbox = pygame.Rect(self.x, self.y, self.sprite.get_width(), self.sprite.get_height())
-        self.hitbox_border = pygame.draw.rect(self.sprite, (255, 0, 0), (0, 0, self.sprite.get_width(), self.sprite.get_height()), 1)
+        #self.hitbox_border = pygame.draw.rect(self.sprite, (255, 0, 0), (0, 0, self.sprite.get_width(), self.sprite.get_height()), 1)
         # ↑ un-comment to turn on hitboxes ↑
     
 class MC(Character):
@@ -58,12 +60,12 @@ class MC(Character):
         
 tile_map_1 = [
     [0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,2,2],
-    [1,1,1,0,0,0,0,0,0,0],
-    [0,0,1,0,0,0,0,0,2,2],
-    [0,0,1,0,0,0,0,0,0,0],
-    [0,0,1,0,0,0,0,0,2,2],
-    [0,1,1,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,1,1,1],
+    [0,0,0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0,0,0],
+    [0,0,2,2,2,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0,0,0],
     [0,0,0,0,0,0,0,0,0,0]
 ]
 
@@ -72,8 +74,10 @@ def update_map(screen, tile_map_1, tile_size):
         for j in range(len(tile_map_1[i])):
             if tile_map_1[i][j] != 0:
                 pygame.draw.rect(screen, (51, 35, 26), (j * tile_size, i * tile_size, tile_size, tile_size))
+                screen.blit(sprites.table, (j * tile_size, i * tile_size))
             else:
-                pygame.draw.rect(screen, (237, 198, 173), (j * tile_size, i * tile_size, tile_size, tile_size))
+                pygame.draw.rect(screen, (45, 84, 56), (j * tile_size, i * tile_size, tile_size, tile_size))
+                screen.blit(sprites.floor, (j * tile_size, i * tile_size))
 
 
 # COLLISION CHECKS =======================================================
@@ -83,7 +87,7 @@ def check_collision(y, x, width, height, other_hitbox=None):
     for i in range(len(tile_map_1)):
         for j in range(len(tile_map_1[i])):
             if tile_map_1[i][j] != 0:
-                tile_hitbox = pygame.Rect(j * 64, i * 64, 64, 64)
+                tile_hitbox = pygame.Rect(j * 64/4*3, i * 64/4*3, 64/4*3, 64/4*3)
                 if hitbox.colliderect(tile_hitbox):
                     return True
     if other_hitbox is not None and hitbox.colliderect(other_hitbox):
@@ -117,14 +121,6 @@ def handle_movement(screen, mc, cat):
         mc.x += 5
         mc.hitbox.x += 5
         
-# INTERACTIONS ==========================================================
-
-def interact(mc, thing):
-    if mc.is_beside_of(thing):
-        print ("\n ---- Dialogue ----\n")
-    else:
-        print ("\nSorry, nothing to interact with here :(\n")
-        
         
 # EVENTS HANDLING ========================================================
 
@@ -133,9 +129,7 @@ def handle_event(event, mc, thing):
                 
         # --- • INTERACTING • ---
         if event.key == pygame.K_x:
-            interact(mc, thing)
             return "interacted"
-                
                  
         # --- • MOVEMENT KEYS DEBUGGING • ---
         if event.key == pygame.K_UP or event.key == pygame.K_DOWN or event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT or event.key == pygame.K_w or event.key == pygame.K_a or event.key == pygame.K_s or event.key == pygame.K_d:
@@ -144,3 +138,7 @@ def handle_event(event, mc, thing):
     # --- • QUITTING • ---
     if event.type == pygame.QUIT:
         return "quit"
+
+def write(screen, text, font, color, x, y):
+    img = font.render(text, True, color)
+    screen.blit(img, (x, y))
