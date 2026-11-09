@@ -15,6 +15,11 @@ cur_omori = om_stand
 # LOADS ============================
 om_sprite = pygame.image.load(cur_omori)
 cat_sprite = pygame.image.load("img/cat.png")
+flowers1 = pygame.image.load("img/flowers1.png")
+floor = pygame.image.load("img/floor.png")
+floor = pygame.transform.scale(floor, (floor.get_width() * 2, floor.get_height() * 1.75))
+table = pygame.image.load("img/table.png")
+table = pygame.transform.scale(table, (table.get_width() * 3.5, table.get_height() * 3.5))
 
 
 
