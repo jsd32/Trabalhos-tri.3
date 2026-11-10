@@ -9,7 +9,7 @@ class Character:
         self.x = x * 64 - sprite.get_width() / 2
         self.y = y * 64 - sprite.get_height() / 2
         self.hitbox = pygame.Rect(self.x, self.y, self.sprite.get_width(), self.sprite.get_height())
-        #self.hitbox_border = pygame.draw.rect(self.sprite, (255, 0, 0), (0, 0, self.sprite.get_width(), self.sprite.get_height()), 1)
+        self.hitbox_border = pygame.draw.rect(self.sprite, (255, 0, 0), (0, 0, self.sprite.get_width(), self.sprite.get_height()), 1)
         # ↑ un-comment to turn on hitboxes ↑
     
 class MC(Character):
