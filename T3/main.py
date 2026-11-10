@@ -1,65 +1,69 @@
 # IMPORTS AND STUFF =====================================
 import pygame
 import sys
-import modules
+import sounds
 import sprites
 from classes import MC, Character
 from states import Title
 from states import Shop
+import modules
 
-FPS = 60
+
+# INITIALIZING =========================================
 pygame.init()
 pygame.font.init()
+pygame.mixer.init()
+
+FPS = 60
+tile_size = 48
 main_font = pygame.font.Font(None, 30)
 
-# MAIN MANAGING GAME CLASS ==============================
+# MAIN GAME CLASS ==============================
 class Game:
     def __init__(self):
         # --- • INITIAL SETUP • ---
         self.screen = pygame.display.set_mode((640, 512))
+        pygame.display.set_caption("Flower Shop Game")
+        pygame.display.set_icon(pygame.image.load("img/cat.png"))
         self.clock = pygame.time.Clock()
-
-
-        screen_x_mid = self.screen.get_width() / 2
-        screen_y_mid = self.screen.get_height() / 2
-
-        TEXT = None
 
         # --- • SPRITE LOADING • ---
         cat_sprite = sprites.cat_sprite
+        modules.load_cursor()
 
 
         # --- • CHARACTER CREATION • ---
-        omori = MC("Omori", sprites.om_sprite, 0, 0)
+        player = MC("player", sprites.p_sprite, 0, 0)
         cat = Character("cat", cat_sprite, 4, 5)
 
         # --- • MANAGING STATES • ---
-        self.gameStateManager = gameStateManager('title')
-        self.title = Title.Title(self.screen, self.gameStateManager)
-        self.shop = Shop.Shop(self.screen, self.gameStateManager, omori, cat, TEXT)
+        self.GameStateManager = GameStateManager('title')
+
+        self.title = Title.Title(self.screen, self.GameStateManager)
+        self.shop = Shop.Shop(self.screen, self.GameStateManager, player, cat)
+
         self.states = {'title':self.title, 'shop':self.shop}
+        sounds.play_bg_music()
 
-    # --- • specific modules • ---
-    def c_print (self, text, font = main_font, x = 0, y = 0, color = (0, 0, 0)):
-        modules.c_print(self.screen, text, font, x, y, color)
-
-    # --- • RUNNING • ---
+# RUNNING ==========================================
     def run(self):
         while True:
-            # --- • QUITTING  • ---
-            for event in pygame.event.get():
+
+            events = pygame.event.get()
+
+            for event in events:
                 if event.type == pygame.QUIT:
                     pygame.quit()
                     sys.exit()
 
-            self.states[self.gameStateManager.get_state()].run()
+            self.states[self.GameStateManager.get_state()].run(events)
 
             pygame.display.update()
             self.clock.tick(FPS)
         
 
 # GAME STATE MANAGER =============================================
-class gameStateManager:
+class GameStateManager:
     def __init__(self, cur):
         self.cur = cur
     def get_state(self):
