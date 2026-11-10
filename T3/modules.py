@@ -1,22 +1,44 @@
 import pygame
 
+import main
 import maps
 import sprites
 
+
+main_font = (pygame.font.Font("img/other/pixel-font.otf", 23))
+
 # CUSTOM PRINTS ================================================================
 
-def c_print (screen, text, font, x, y, color): #Making prints simpler
-    screen.blit(font.render(text, True, color),(x, y))
-    
-def c_print_OOM (screen, text, font, x_mid, y_mid, char, color): #Simple prints ABOVE CENTERED CHARACTER
-    x = char.hitbox.x + char.sprite.get_width() / 2 - font.size (text)[0] / 2
-    y = char.hitbox.y - 25
-    screen.blit(font.render(text, True, color, (143, 98, 69)),(x, y))
+def c_print(self, text, color=(255, 255, 255), font=main_font):
+    box = self.dialogue_box
 
-def c_print_INTER (screen, text, font, x_mid, y_mid, char, color): #Simple prints FOR INTERACTIONS
-    x = char.hitbox.x + char.sprite.get_width() / 2 - font.size (text)[0] / 2
-    y = screen.get_height() - 5 - font.size (text)[1]
-    screen.blit(font.render(text, True, color, (143, 98, 69)),(x, y))
+    margin_x = 0
+    margin_y = 5
+    max_width = box.get_width() - margin_x * 2
+
+    words = text.split()
+    lines = []
+    current_line = ""
+
+    for word in words:
+        test_line = current_line + " " + word if current_line else word
+
+        if font.size(test_line)[0] <= max_width:
+            current_line = test_line
+        else:
+            if current_line:
+                lines.append(current_line)
+            current_line = word
+
+    if current_line:
+        lines.append(current_line)
+
+    line_height = font.get_linesize()
+    max_lines = (box.get_height() - margin_y * 2) // line_height
+
+    for i, line in enumerate(lines[:max_lines]):
+        rendered_text = font.render(line, True, color)
+        box.blit(rendered_text, (margin_x, margin_y + i * line_height))
 
 
 # MAPS CONFIG ============================================================
@@ -24,11 +46,11 @@ def c_print_INTER (screen, text, font, x_mid, y_mid, char, color): #Simple print
 def update_map(screen, tile_map = maps.shop, tile_size = 48):
     for i in range(len(tile_map)):
         for j in range(len(tile_map[i])):
-            if tile_map[i][j] != 0:
+            if tile_map[i][j] == 1:
                 pygame.draw.rect(screen, (51, 35, 26), (j * tile_size, i * tile_size, tile_size, tile_size))
                 screen.blit(sprites.table, (j * tile_size, i * tile_size))
             else:
-                pygame.draw.rect(screen, (45, 84, 56), (j * tile_size, i * tile_size, tile_size, tile_size))
+                pygame.draw.rect(screen, (168, 152, 147), (j * tile_size, i * tile_size, tile_size, tile_size))
                 screen.blit(sprites.floor, (j * tile_size, i * tile_size))
 
 
@@ -39,7 +61,13 @@ def check_collision(y, x, width, height, other_hitbox=None, tile_map = maps.shop
     for i in range(len(tile_map)):
         for j in range(len(tile_map[i])):
             if tile_map[i][j] != 0:
-                tile_hitbox = pygame.Rect(j * 64/4*3, i * 64/4*3, 64/4*3, 64/4*3)
+
+                tile_hitbox = pygame.Rect(
+                    j * main.tile_size,
+                    i * main.tile_size,
+                    main.tile_size,
+                    main.tile_size)
+                
                 if hitbox.colliderect(tile_hitbox):
                     return True
     if other_hitbox is not None and hitbox.colliderect(other_hitbox):
@@ -51,10 +79,14 @@ def is_in(one, other):
         return True
     else:
         return False
-        
-        
-# EVENTS HANDLING ========================================================
 
-def write(screen, text, font, color, x, y):
-    img = font.render(text, True, color)
-    screen.blit(img, (x, y))
+# EXTRAS ====================================================================
+
+def load_cursor():
+    cursor_surface = pygame.image.load("img/MOUSE.png")
+    cursor_surface = pygame.transform.scale(cursor_surface, (25, 25))
+    hotspot = (0, 0)  # Top-left corner as the hotspot
+    
+    # setup
+    cursor = pygame.cursors.Cursor(hotspot, cursor_surface)
+    pygame.mouse.set_cursor(cursor)
