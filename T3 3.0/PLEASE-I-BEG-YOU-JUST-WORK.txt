@@ -1,0 +1,1 @@
+python -m PyInstaller main.py --onefile --noconsole --add-data "img\BTN-play.png;." --add-data "img\cat.png;." --add-data "img\floor.png;." --add-data "img\flowers1.png;." --add-data "img\flowers2.png;." --add-data "img\MOUSE.png;." --add-data "img\table.png;." --add-data "img\player\idle.png;." --add-data "img\player\inter.png;." --add-data "pixel-font.otf;."
