@@ -3,8 +3,8 @@ from GUI import GUI
 import maps
 import modules
 import handle
-import main
 import sprites
+from classes import Thing
 
 class Shop:
     def __init__(self, screen, gameStateManager, player, cat):
@@ -14,9 +14,45 @@ class Shop:
         self.cat = cat
 
         # originals
+        self.player.set_position(73, 82)
+        self.door = Thing("door", sprites.door, 1.5, 0.35, True)    
+        self.off_box = Thing("OFF_BOX", sprites.off_box, 1.5, 0.35, True)    
         self.dialogue_text = None
         self.dialogue_until = 0
         self.game_screen = pygame.Surface((self.screen.get_width()/4*3, self.screen.get_height()/4*3))
+
+        tile_height, tile_width = modules.set_tile_size(self.game_screen, maps.shop)
+
+        # POSITION ADJUSTMENTS ========================================================
+        self.cat.set_position(
+            4 * tile_width + tile_width / 2,
+            5 * tile_height + tile_height / 2
+        )
+
+        self.door.set_position(
+            2 * tile_width + tile_width / 2,
+            0.1 * tile_height + tile_height / 2
+        )
+
+        self.door.hitbox = pygame.Rect(
+            3 * tile_width,
+            tile_height + 1,
+            tile_width,
+            2
+        )
+
+        self.off_box.set_position(
+            9 * tile_width + tile_width / 2,
+            3 * tile_height + tile_height / 2
+        )
+
+        self.off_box.hitbox = pygame.Rect(
+            3 * tile_width,
+            tile_height + 1,
+            tile_width + 1,
+            2
+        )
+
         self.dialogue_box = pygame.Surface((self.game_screen.get_width(), self.screen.get_height()/4))
         self.game_screen.fill((255, 255, 255))
         self.dialogue_box.fill((34, 32, 52))
@@ -26,12 +62,12 @@ class Shop:
     def run(self, events):
         player = self.player
         cat = self.cat
+        door = self.door
+        off_box = self.off_box
 
-        modules.update_map(self.game_screen, maps.shop, main.tile_size)
+        modules.update_map(self.game_screen, maps.shop)
 
         handle.movement(self.game_screen, player, cat)
-
-        self.GUI.run()
 
 
         # EVENT HANDLING ================================================================
@@ -42,6 +78,10 @@ class Shop:
                     sprites.cur_player = sprites.p_inter
                     self.dialogue_text = "M-Meow...?"
                     self.dialogue_until = pygame.time.get_ticks() + 2000
+                if player.is_beside_of(door):
+                    print("\n======== [INTERACTION] object: door ========\n")
+                if player.is_beside_of(off_box):
+                    print("\n======== [INTERACTION] object: off_box ========\n")
 
         # DIALOGUE TIMER
         if self.dialogue_text is not None:
@@ -52,6 +92,10 @@ class Shop:
         # BLITTING =======================================================================
         self.game_screen.blit(player.sprite, (player.x, player.y))
         self.game_screen.blit(cat.sprite, (cat.x, cat.y))
+        self.game_screen.blit(door.sprite, (door.x, door.y))
+        self.game_screen.blit(off_box.sprite, (off_box.x, off_box.y))
+
+        self.GUI.run(events, offset=(self.screen.get_width() // 2 - self.game_screen.get_width() // 2,0))
 
         # DRAW GAME SCREEN
         self.screen.fill((34, 32, 52))

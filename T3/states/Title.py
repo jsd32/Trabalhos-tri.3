@@ -1,15 +1,20 @@
 import pygame
-import modules
 from classes import Button
 import sounds
 import sprites
-
+import handle
+import sys
 
 class Title:
     def __init__(self, screen, gameStateManager):
         self.screen = screen
         self.gameStateManager = gameStateManager
-        self.start_btn = Button(self.screen, self.screen.get_width()/2 - pygame.image.load("img/BTN-play.png").get_width()*3/2, self.screen.get_height()/3 - pygame.image.load("img/BTN-play.png").get_height()*3/2, pygame.image.load("img/BTN-play.png"), 3)
+
+        hor_mid = self.screen.get_width()/2
+        vert_height = self.screen.get_height()
+
+        self.start_btn = Button(self.screen, hor_mid - sprites.start_btn.get_width()*3/2, vert_height/3 - sprites.start_btn.get_height()*3/2, sprites.start_btn, 3)
+        self.quit_btn = Button(self.screen, hor_mid - sprites.quit_btn.get_width()*5/2, vert_height/3*2 - sprites.start_btn.get_height()*5/2, sprites.quit_btn, 5)
         
     def run(self, events):
         # PRETTY-ING UP ============================
@@ -22,7 +27,14 @@ class Title:
             self.screen.get_height() - sprites.flowers2.get_height() + 15))
 
         self.start_btn.draw()
-        
-        if self.start_btn.clicked:
-            sounds.start_btn_sound()
-            self.gameStateManager.set_state("shop")
+        self.quit_btn.draw()
+
+        for event in events:
+            if handle.handle_button_click(event, self.start_btn):
+                sounds.btn_sound()
+                self.gameStateManager.set_state("shop")
+                break
+            elif handle.handle_button_click(event, self.quit_btn):
+                            sounds.btn_sound()
+                            pygame.quit()
+                            sys.exit()

@@ -8,7 +8,17 @@ def play_bg_music():
     global music_muted
     music_muted = False
 
-def start_btn_sound():
+def btn_sound():
     sound = pygame.mixer.Sound("img/other/start_button.wav")
     sound.set_volume(0.2)
     sound.play()
+
+def toggle_music():
+    global music_muted
+
+    if music_muted:
+        pygame.mixer.music.unpause()
+        music_muted = False
+    else:
+        pygame.mixer.music.pause()
+        music_muted = True
