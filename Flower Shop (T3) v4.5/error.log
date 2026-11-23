@@ -1,0 +1,200 @@
+2026-11-23 11:40:12,681 | INFO | flower_shop | Score database initialised.
+2026-11-23 11:40:27,364 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 82, in run
+    if handle.event(event, player) == "interacted": handle.interactions(self)
+                                                    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 188, in interactions
+    customer_interaction(self, self.player)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 149, in customer_interaction
+    print("Player is currently holding item: ", self.player.holding.name, ", (", self.player.holding.quantity, " units)")
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'name'
+2026-11-23 11:57:20,956 | INFO | flower_shop | Score database initialised.
+2026-11-23 11:58:51,578 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:07:21,830 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:12:18,636 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:12:25,754 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 107, in run
+    if self.counter_menu_open: MENUS.draw_counter_menu(self, events)
+                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\MENUS.py", line 42, in draw_counter_menu
+    modules.renblit(overlay, "Press Esc to exit", True, (255,255,255), self.quit_btn.x, self.quit_btn.y - 30)
+                                                                       ^^^^^^^^^^^^^^^
+AttributeError: 'Button' object has no attribute 'x'. Did you mean '.rect.x' instead of '.x'?
+2026-11-23 12:12:55,272 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:13:40,528 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:14:16,416 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:14:31,667 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:14:51,346 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:15:27,915 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:16:19,365 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:17:28,128 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:18:15,989 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:18:51,392 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:19:47,952 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:19:50,819 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 107, in run
+    if self.counter_menu_open: MENUS.draw_counter_menu(self, events)
+                               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\MENUS.py", line 43, in draw_counter_menu
+    modules.renblit(self.game_screen, "--- Press Esc to exit ---", True, (65, 60, 75), self.game_screen.get_width()/2-self.get_width()/2, title_y + 25, modules.small_font)
+                                                                                                                      ^^^^^^^^^^^^^^
+AttributeError: 'Shop' object has no attribute 'get_width'. Did you mean '.dialogue_box.get_width' instead of '.get_width'?
+2026-11-23 12:20:03,686 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:20:17,182 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:32:47,000 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:42:00,321 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:42:01,126 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 64, in run
+    handle.customer_spawning(self, self.tile_h, self.tile_w, now)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 153, in customer_spawning
+    now - self.last_spawn >= self.spawn_interval
+                             ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Shop' object has no attribute 'spawn_interval'
+2026-11-23 12:42:40,583 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:43:00,247 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:49:56,421 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:49:58,054 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 64, in run
+    handle.customer_spawning(self, self.tile_h, self.tile_w, now)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 155, in customer_spawning
+    if (now - self.last_spawn >= self.spawn_interval and len(self.customers) < max_customers):
+              ^^^^^^^^^^^^^^^
+AttributeError: 'Shop' object has no attribute 'last_spawn'. Did you mean '.last_update' instead of '.last_spawn'?
+2026-11-23 12:52:29,751 | INFO | flower_shop | Score database initialised.
+2026-11-23 12:52:30,539 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 65, in run
+    handle.customer_spawning(self, self.tile_h, self.tile_w, now)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 155, in customer_spawning
+    if (now - self.last_spawn >= self.spawn_interval and len(self.customers) < max_customers):
+                                 ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Shop' object has no attribute 'spawn_interval'
+2026-11-23 12:52:53,961 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:30:08,177 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:30:08,181 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 77, in <module>
+    game = Game()
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 43, in __init__
+    self.shop = Shop.Shop(self.screen, self.GameStateManager)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 47, in __init__
+    handle.tile_center(8,4),
+    ~~~~~~~~~~~~~~~~~~^^^^^
+TypeError: tile_center() missing 2 required positional arguments: 'tile_w' and 'tile_h'
+2026-11-23 13:31:17,060 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:31:25,078 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 81, in run
+    handle.customer_spawning(self, self.tile_h, self.tile_w, now)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 172, in customer_spawning
+    create_customer(
+    ~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<2 lines>...
+        tile_w
+        ^^^^^^
+    )
+    ^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 107, in create_customer
+    self.occupied_off_box_spots[spot] = customer
+                                        ^^^^^^^^
+UnboundLocalError: cannot access local variable 'customer' where it is not associated with a value
+2026-11-23 13:40:57,452 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:41:07,289 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 84, in run
+    customer.update(dt,self.game_screen,self.solid_objects,maps.shop,player)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\customer.py", line 138, in update
+    self.finish_route()
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'Customer' object has no attribute 'finish_route'
+2026-11-23 13:42:45,064 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:44:03,162 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:44:40,051 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:45:00,586 | ERROR | flower_shop | Unhandled exception caused the game to stop.
+Traceback (most recent call last):
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 78, in <module>
+    game.run()
+    ~~~~~~~~^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\main.py", line 60, in run
+    self.states[self.GameStateManager.get_state()].run(events)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\states\Shop.py", line 103, in run
+    if handle.event(event, player) == "interacted": handle.interactions(self)
+                                                    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 299, in interactions
+    customer_interaction(self, self.player, obj)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Gamer\Desktop\s ch o o l\Flower Shop (T3) v4.5\handle.py", line 260, in customer_interaction
+    print("Player is currently holding item: ", self.player.holding.name, ", (", self.player.holding.quantity, " units)")
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'name'
+2026-11-23 13:46:39,999 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:50:21,291 | INFO | flower_shop | Score database initialised.
+2026-11-23 13:54:39,690 | INFO | flower_shop | Score database initialised.
+2026-11-23 14:02:00,113 | INFO | flower_shop | Score database initialised.
+2026-11-23 14:03:41,095 | INFO | flower_shop | Score database initialised.
+2026-11-23 14:19:25,688 | INFO | flower_shop | Score database initialised.
+2026-11-23 14:39:34,455 | INFO | flower_shop | Score database initialised.
